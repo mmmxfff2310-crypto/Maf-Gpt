@@ -192,207 +192,261 @@
 </head>
 <body class="flex flex-col md:flex-row bg-black text-white select-none">
 
-  <div id="codeMemoryModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 screen-transition screen-hidden">
-    <div class="w-full max-w-2xl bg-[#141414] border border-[#2c2c2c] rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[82dvh]">
-      <div class="px-5 py-3.5 bg-[#1c1c1c] border-b border-[#2a2a2a] flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div id="codeModalTitle" class="text-sm font-semibold text-white truncate">Сохранённый код</div>
-          <div id="codeModalMeta" class="text-[11px] text-neutral-400 truncate">lang</div>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="insertSavedCodeToPrompt()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white cursor-pointer">
-            Вставить
-          </button>
-          <button onclick="copySavedCodeModal()" class="px-3 py-1.5 rounded-xl bg-[#2a2a2a] hover:bg-[#363636] text-xs font-medium text-white cursor-pointer">
-            Копировать
-          </button>
-          <button onclick="closeCodeMemoryModal()" class="w-8 h-8 rounded-xl bg-[#262626] hover:bg-[#333333] text-neutral-300 flex items-center justify-center cursor-pointer">
-            ×
-          </button>
-        </div>
-      </div>
-      <pre id="codeModalBody" class="p-4 overflow-auto text-xs font-mono text-neutral-100 leading-relaxed flex-1 select-text"></pre>
-    </div>
-  </div>
-
-  <div id="mobileBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/70 z-30 hidden md:hidden backdrop-blur-xs"></div>
-
-  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 bg-[#0d0d0d] border-r border-[#1f1f1f] flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-out safe-top safe-bottom">
-    <div class="px-4 py-3 flex items-center justify-between border-b border-[#1c1c1c]">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
-          <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none">
-            <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="16" cy="7" r="2.3" fill="#93c5fd"/>
-          </svg>
-        </div>
-        <span class="font-semibold text-base tracking-tight">Maf GPT</span>
-      </div>
-      <button onclick="toggleMobileSidebar(false)" class="md:hidden w-8 h-8 rounded-lg bg-[#1c1c1c] text-neutral-300 flex items-center justify-center hover:bg-[#2a2a2a]" aria-label="Закрыть">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="p-3">
-      <button onclick="createNewChat()" class="w-full py-2.5 px-3.5 rounded-xl bg-[#1b1b1b] hover:bg-[#262626] text-white text-sm font-medium flex items-center gap-2.5 cursor-pointer">
-        <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-        Новый чат
-      </button>
-    </div>
-
-    <div class="px-4 pt-1 pb-1 flex items-center justify-between">
-      <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-400/90">Память кода</span>
-      <button onclick="clearCodeMemory()" class="text-[11px] text-neutral-500 hover:text-neutral-300 cursor-pointer">Сброс</button>
-    </div>
-    <div id="codeMemoryList" class="max-h-36 overflow-y-auto px-2.5 pb-2 space-y-1 border-b border-[#181818]"></div>
-
-    <div class="px-4 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-      История разговоров
-    </div>
-    <div id="chatHistoryList" class="flex-1 overflow-y-auto px-2.5 space-y-1"></div>
-
-    <div class="p-3 border-t border-[#1c1c1c] flex items-center justify-between text-xs text-neutral-500">
-      <span>Maf GPT</span>
-      <button onclick="clearAllHistory()" class="text-neutral-400 hover:text-white px-2 py-1 rounded-lg hover:bg-[#1c1c1c] cursor-pointer">
-        Очистить
-      </button>
-    </div>
-  </aside>
-
-  <main class="flex-1 flex flex-col h-full relative bg-black">
-    <header class="safe-top px-4 pb-2.5 flex items-center justify-between border-b border-[#161616] bg-black/90 backdrop-blur-md z-20">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button onclick="toggleMobileSidebar(true)" class="md:hidden w-9 h-9 rounded-xl bg-[#161616] hover:bg-[#222222] flex items-center justify-center text-white cursor-pointer shrink-0" aria-label="Меню">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-        </button>
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none">
-              <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="16" cy="7" r="2.3" fill="#93c5fd"/>
-            </svg>
-          </div>
-          <span class="font-semibold text-base tracking-tight truncate">Maf GPT</span>
-        </div>
-      </div>
-
-      <button onclick="createNewChat()" class="md:hidden w-9 h-9 rounded-xl bg-[#161616] hover:bg-[#222222] flex items-center justify-center text-neutral-200 cursor-pointer shrink-0" title="Новый чат">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
-    </header>
-
-    <div id="messagesContainer" class="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-5">
-      <div id="welcomeScreen" class="h-full flex flex-col items-center justify-center text-center px-4 pb-12">
-        <div class="w-14 h-14 mb-5 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-600/25">
-          <svg class="w-8 h-8 text-white" viewBox="0 0 32 32" fill="none">
-            <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="16" cy="7" r="2.2" fill="#93c5fd"/>
-          </svg>
-        </div>
-        <h2 id="dynamicGreeting" class="text-2xl md:text-3xl font-semibold tracking-tight text-white greeting-fade greeting-visible">
-          Можем начинать.
-        </h2>
-      </div>
-    </div>
-
-    <div id="dockedCallBar" class="hidden px-4 pb-2 screen-transition screen-hidden">
-      <div class="max-w-3xl mx-auto bg-[#161a24] border border-blue-500/30 rounded-2xl px-4 py-2.5 flex items-center justify-between shadow-lg">
-        <div onclick="expandVoiceCall()" class="flex items-center gap-3 cursor-pointer flex-1">
-          <div class="w-9 h-9 rounded-full sky-orb voice-orb-active shrink-0"></div>
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-blue-300">Maf GPT • Голос</div>
-            <div id="dockedStatusText" class="text-xs text-neutral-300 truncate">Говорите...</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="expandVoiceCall()" class="px-3 py-1.5 rounded-xl bg-blue-600/20 text-blue-300 text-xs font-medium hover:bg-blue-600/30 cursor-pointer">
-            Развернуть
-          </button>
-          <button onclick="endVoiceCall()" class="w-8 h-8 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center hover:bg-red-500/30 cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="safe-bottom px-4 pt-1 bg-black">
-      <div class="max-w-3xl mx-auto">
-        <div id="imagePreviewBar" class="hidden mb-2 px-3 py-2 rounded-2xl bg-[#181818] border border-[#2c2c2c] flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <img id="imagePreviewThumb" src="" alt="Фото" class="w-10 h-10 rounded-lg object-cover" />
-            <span class="text-xs text-neutral-300">Фото прикреплено</span>
-          </div>
-          <button onclick="removeAttachedImage()" class="w-7 h-7 rounded-lg bg-[#262626] text-neutral-300 flex items-center justify-center hover:text-white cursor-pointer">×</button>
-        </div>
-
-        <div class="composer-box rounded-[26px] px-3.5 py-2 flex items-end gap-2">
-          <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
-          <button onclick="document.getElementById('imageInput').click()" class="w-9 h-9 rounded-full text-neutral-400 hover:text-white hover:bg-[#2f2f2f] flex items-center justify-center shrink-0 cursor-pointer" title="Прикрепить фото">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-          </button>
-
-          <textarea
-            id="promptInput"
-            rows="1"
-            placeholder="Спросить Maf GPT..."
-            class="flex-1 bg-transparent text-white placeholder-neutral-500 text-[16px] leading-relaxed resize-none focus:outline-none py-1.5 select-text"
-            oninput="updateActionButton()"
-            onkeydown="handleInputKeydown(event)"
-          ></textarea>
-
-          <button id="primaryActionBtn" onclick="handlePrimaryAction()" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/30 cursor-pointer" title="Голосовой разговор">
-            <svg id="voiceIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/>
-            </svg>
-            <svg id="sendIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 19V5M5 12l7-7 7 7"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <div id="liveCallOverlay" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl hidden flex-col justify-between p-6 safe-top safe-bottom screen-transition screen-hidden">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
-          <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none">
+  <!-- ЭКРАН АКТИВАЦИИ И ПОДПИСКИ -->
+  <div id="authScreen" class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-[#111111] border border-[#222222] rounded-[32px] p-6 md:p-8 shadow-2xl flex flex-col gap-6">
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-600/25">
+          <svg class="w-10 h-10 text-white" viewBox="0 0 32 32" fill="none">
             <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="16" cy="7" r="2.3" fill="#93c5fd"/>
           </svg>
         </div>
         <div>
-          <div class="font-semibold text-sm">Maf GPT Live</div>
-          <div class="text-[11px] text-blue-400">Голосовой режим</div>
+          <h2 class="text-2xl font-bold text-white tracking-tight">Maf GPT Pro</h2>
+          <p id="authSubtitle" class="text-xs text-neutral-400 mt-1">Активация доступа к искусственному интеллекту</p>
         </div>
       </div>
 
-      <button onclick="dockVoiceCall()" class="px-4 py-2 rounded-full bg-[#1c1c1c] hover:bg-[#2a2a2a] text-sm font-medium text-white flex items-center gap-2 cursor-pointer">
-        <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        В чат
-      </button>
-    </div>
+      <!-- Сообщение об ошибке / окончании подписки -->
+      <div id="authAlert" class="hidden p-3.5 rounded-2xl border bg-red-950/40 border-red-800/60 text-red-300 text-xs text-center leading-relaxed">
+      </div>
 
-    <div class="flex flex-col items-center justify-center my-auto text-center px-4">
-      <div id="liveOrb" class="w-44 h-44 md:w-52 md:h-52 rounded-full sky-orb voice-orb-active mb-8"></div>
-      <div id="liveStatusTitle" class="text-xl font-semibold text-white mb-2">Говорите...</div>
-      <div id="liveTranscriptText" class="text-sm text-neutral-400 max-w-md min-h-[42px] leading-relaxed">
-        Я слушаю вас.
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Имя или никнейм</label>
+          <input type="text" id="authNickname" placeholder="Ваш ник (например, Alex)" class="w-full bg-[#1b1b1b] border border-[#2d2d2d] focus:border-blue-500 text-white placeholder-neutral-500 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Номер телефона</label>
+          <input type="tel" id="authPhone" placeholder="+7 (___) ___-__-__" class="w-full bg-[#1b1b1b] border border-[#2d2d2d] focus:border-blue-500 text-white placeholder-neutral-500 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Код подписки</label>
+          <input type="text" id="authCode" placeholder="Введите код подписки..." class="w-full bg-[#1b1b1b] border border-[#2d2d2d] focus:border-blue-500 text-white placeholder-neutral-500 rounded-xl px-4 py-3 text-sm focus:outline-none uppercase tracking-wider transition-all" />
+        </div>
+
+        <button onclick="activateSubscription()" id="activateBtn" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 cursor-pointer mt-2">
+          Активировать Maf GPT Pro
+        </button>
+      </div>
+
+      <p class="text-[11px] text-neutral-500 text-center leading-relaxed">
+        Код привязывается к вашему устройству.<br>Доступ будет открыт сразу после активации.
+      </p>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ ИНТЕРФЕЙС ПРИЛОЖЕНИЯ (СКРЫТ ДО АКТИВАЦИИ) -->
+  <div id="appContainer" class="hidden flex-1 flex flex-col md:flex-row h-full w-full">
+    <div id="codeMemoryModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 screen-transition screen-hidden">
+      <div class="w-full max-w-2xl bg-[#141414] border border-[#2c2c2c] rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[82dvh]">
+        <div class="px-5 py-3.5 bg-[#1c1c1c] border-b border-[#2a2a2a] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="codeModalTitle" class="text-sm font-semibold text-white truncate">Сохранённый код</div>
+            <div id="codeModalMeta" class="text-[11px] text-neutral-400 truncate">lang</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="insertSavedCodeToPrompt()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white cursor-pointer">
+              Вставить
+            </button>
+            <button onclick="copySavedCodeModal()" class="px-3 py-1.5 rounded-xl bg-[#2a2a2a] hover:bg-[#363636] text-xs font-medium text-white cursor-pointer">
+              Копировать
+            </button>
+            <button onclick="closeCodeMemoryModal()" class="w-8 h-8 rounded-xl bg-[#262626] hover:bg-[#333333] text-neutral-300 flex items-center justify-center cursor-pointer">
+              ×
+            </button>
+          </div>
+        </div>
+        <pre id="codeModalBody" class="p-4 overflow-auto text-xs font-mono text-neutral-100 leading-relaxed flex-1 select-text"></pre>
       </div>
     </div>
 
-    <div class="flex items-center justify-center gap-5 pb-4">
-      <button id="muteBtn" onclick="toggleMute()" class="w-14 h-14 rounded-full bg-[#1f1f1f] hover:bg-[#2c2c2c] text-white flex items-center justify-center cursor-pointer" title="Микрофон">
-        <svg id="micOnIcon" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
-        <svg id="micOffIcon" class="w-6 h-6 text-red-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23M12 19v4M8 23h8"/></svg>
-      </button>
+    <div id="mobileBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/70 z-30 hidden md:hidden backdrop-blur-xs"></div>
 
-      <button onclick="endVoiceCall()" class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-lg shadow-red-600/30 cursor-pointer" title="Завершить">
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 bg-[#0d0d0d] border-r border-[#1f1f1f] flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-out safe-top safe-bottom">
+      <div class="px-4 py-3 flex items-center justify-between border-b border-[#1c1c1c]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none">
+              <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="7" r="2.3" fill="#93c5fd"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-base tracking-tight">Maf GPT</span>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="md:hidden w-8 h-8 rounded-lg bg-[#1c1c1c] text-neutral-300 flex items-center justify-center hover:bg-[#2a2a2a]" aria-label="Закрыть">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-3">
+        <button onclick="createNewChat()" class="w-full py-2.5 px-3.5 rounded-xl bg-[#1b1b1b] hover:bg-[#262626] text-white text-sm font-medium flex items-center gap-2.5 cursor-pointer">
+          <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          Новый чат
+        </button>
+      </div>
+
+      <div class="px-4 pt-1 pb-1 flex items-center justify-between">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-400/90">Память кода</span>
+        <button onclick="clearCodeMemory()" class="text-[11px] text-neutral-500 hover:text-neutral-300 cursor-pointer">Сброс</button>
+      </div>
+      <div id="codeMemoryList" class="max-h-36 overflow-y-auto px-2.5 pb-2 space-y-1 border-b border-[#181818]"></div>
+
+      <div class="px-4 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+        История разговоров
+      </div>
+      <div id="chatHistoryList" class="flex-1 overflow-y-auto px-2.5 space-y-1"></div>
+
+      <div class="p-3 border-t border-[#1c1c1c] flex flex-col gap-1 text-xs text-neutral-500">
+        <div class="flex items-center justify-between">
+          <span id="userBadge" class="text-blue-400 font-medium">Пользователь</span>
+          <button onclick="clearAllHistory()" class="text-neutral-400 hover:text-white px-2 py-1 rounded-lg hover:bg-[#1c1c1c] cursor-pointer">
+            Очистить
+          </button>
+        </div>
+        <span class="text-[10px] text-neutral-600">Maf GPT PRO • Активна</span>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full relative bg-black">
+      <header class="safe-top px-4 pb-2.5 flex items-center justify-between border-b border-[#161616] bg-black/90 backdrop-blur-md z-20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="md:hidden w-9 h-9 rounded-xl bg-[#161616] hover:bg-[#222222] flex items-center justify-center text-white cursor-pointer shrink-0" aria-label="Меню">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none">
+                <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="7" r="2.3" fill="#93c5fd"/>
+              </svg>
+            </div>
+            <span class="font-semibold text-base tracking-tight truncate">Maf GPT</span>
+            <span class="text-[10px] bg-blue-600/20 text-blue-400 font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider ml-1">PRO</span>
+          </div>
+        </div>
+
+        <button onclick="createNewChat()" class="md:hidden w-9 h-9 rounded-xl bg-[#161616] hover:bg-[#222222] flex items-center justify-center text-neutral-200 cursor-pointer shrink-0" title="Новый чат">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </header>
+
+      <div id="messagesContainer" class="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-5">
+        <div id="welcomeScreen" class="h-full flex flex-col items-center justify-center text-center px-4 pb-12">
+          <div class="w-14 h-14 mb-5 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-600/25">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 32 32" fill="none">
+              <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="7" r="2.2" fill="#93c5fd"/>
+            </svg>
+          </div>
+          <h2 id="dynamicGreeting" class="text-2xl md:text-3xl font-semibold tracking-tight text-white greeting-fade greeting-visible">
+            Можем начинать.
+          </h2>
+        </div>
+      </div>
+
+      <div id="dockedCallBar" class="hidden px-4 pb-2 screen-transition screen-hidden">
+        <div class="max-w-3xl mx-auto bg-[#161a24] border border-blue-500/30 rounded-2xl px-4 py-2.5 flex items-center justify-between shadow-lg">
+          <div onclick="expandVoiceCall()" class="flex items-center gap-3 cursor-pointer flex-1">
+            <div class="w-9 h-9 rounded-full sky-orb voice-orb-active shrink-0"></div>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-blue-300">Maf GPT • Голос</div>
+              <div id="dockedStatusText" class="text-xs text-neutral-300 truncate">Говорите...</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="expandVoiceCall()" class="px-3 py-1.5 rounded-xl bg-blue-600/20 text-blue-300 text-xs font-medium hover:bg-blue-600/30 cursor-pointer">
+              Развернуть
+            </button>
+            <button onclick="endVoiceCall()" class="w-8 h-8 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center hover:bg-red-500/30 cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="safe-bottom px-4 pt-1 bg-black">
+        <div class="max-w-3xl mx-auto">
+          <div id="imagePreviewBar" class="hidden mb-2 px-3 py-2 rounded-2xl bg-[#181818] border border-[#2c2c2c] flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img id="imagePreviewThumb" src="" alt="Фото" class="w-10 h-10 rounded-lg object-cover" />
+              <span class="text-xs text-neutral-300">Фото прикреплено</span>
+            </div>
+            <button onclick="removeAttachedImage()" class="w-7 h-7 rounded-lg bg-[#262626] text-neutral-300 flex items-center justify-center hover:text-white cursor-pointer">×</button>
+          </div>
+
+          <div class="composer-box rounded-[26px] px-3.5 py-2 flex items-end gap-2">
+            <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+            <button onclick="document.getElementById('imageInput').click()" class="w-9 h-9 rounded-full text-neutral-400 hover:text-white hover:bg-[#2f2f2f] flex items-center justify-center shrink-0 cursor-pointer" title="Прикрепить фото">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+
+            <textarea
+              id="promptInput"
+              rows="1"
+              placeholder="Спросить Maf GPT..."
+              class="flex-1 bg-transparent text-white placeholder-neutral-500 text-[16px] leading-relaxed resize-none focus:outline-none py-1.5 select-text"
+              oninput="updateActionButton()"
+              onkeydown="handleInputKeydown(event)"
+            ></textarea>
+
+            <button id="primaryActionBtn" onclick="handlePrimaryAction()" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/30 cursor-pointer" title="Голосовой разговор">
+              <svg id="voiceIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/>
+              </svg>
+              <svg id="sendIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5M5 12l7-7 7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="liveCallOverlay" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl hidden flex-col justify-between p-6 safe-top safe-bottom screen-transition screen-hidden">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none">
+              <path d="M6 23V9L16 18L26 9V23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="7" r="2.3" fill="#93c5fd"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm">Maf GPT Live</div>
+            <div class="text-[11px] text-blue-400">Голосовой режим</div>
+          </div>
+        </div>
+
+        <button onclick="dockVoiceCall()" class="px-4 py-2 rounded-full bg-[#1c1c1c] hover:bg-[#2a2a2a] text-sm font-medium text-white flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          В чат
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center justify-center my-auto text-center px-4">
+        <div id="liveOrb" class="w-44 h-44 md:w-52 md:h-52 rounded-full sky-orb voice-orb-active mb-8"></div>
+        <div id="liveStatusTitle" class="text-xl font-semibold text-white mb-2">Говорите...</div>
+        <div id="liveTranscriptText" class="text-sm text-neutral-400 max-w-md min-h-[42px] leading-relaxed">
+          Я слушаю вас.
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-5 pb-4">
+        <button id="muteBtn" onclick="toggleMute()" class="w-14 h-14 rounded-full bg-[#1f1f1f] hover:bg-[#2c2c2c] text-white flex items-center justify-center cursor-pointer" title="Микрофон">
+          <svg id="micOnIcon" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          <svg id="micOffIcon" class="w-6 h-6 text-red-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23M12 19v4M8 23h8"/></svg>
+        </button>
+
+        <button onclick="endVoiceCall()" class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-lg shadow-red-600/30 cursor-pointer" title="Завершить">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -401,10 +455,8 @@
 
     const SYSTEM_PROMPT =
       "Ты Maf GPT — дерзкий, живой и полезный ИИ-ассистент. " +
-      "КРИТИЧЕСКОЕ ПРАВИЛО: ВСЕГДА отвечай ТОЛЬКО на русском языке, даже если сообщение пользователя короткое, странное, с опечатками или с цифрами. Никогда не переходи на арабский, английский или другой язык, если тебя прямо не попросили сделать перевод. " +
-      "Если просят рецепт — давай чёткий список ингредиентов и пошаговое приготовление на русском языке. Отвечай чётко, энергично и без лишней воды.";
-
-    let activeModalSnippetId = null;
+      "КРИТИЧЕСКОЕ ПРАВИЛО: ВСЕГДА отвечай ТОЛЬКО на русском языке. " +
+      "Отвечай чётко, энергично и без лишней воды.";
 
     const GREETINGS = [
       "Можем начинать.",
@@ -434,12 +486,190 @@
       recognition: null
     };
 
-    function getWorkerEndpoint() {
-      const clean = (WORKER_URL || "").trim().replace(/\/+$/, "");
-      if (!clean) {
-        throw new Error("Не указан WORKER_URL.");
+    // ГЕНЕРАЦИЯ DEVICE ID И ПРОВЕРКА ПОДПИСКИ
+    function getDeviceId() {
+      let dId = localStorage.getItem("mafgpt_device_id");
+      if (!dId) {
+        dId = "dev_" + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+        localStorage.setItem("mafgpt_device_id", dId);
       }
-      return clean;
+      return dId;
+    }
+
+    async function checkSubscription() {
+      const token = localStorage.getItem("mafgpt_sub_token");
+      const deviceId = getDeviceId();
+      const nickname = localStorage.getItem("mafgpt_nickname") || "Пользователь";
+
+      document.getElementById("userBadge").textContent = nickname;
+
+      if (!token) {
+        showAuthScreen();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${WORKER_URL}/check-status`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token, deviceId })
+        });
+
+        if (res.ok) {
+          showAppScreen();
+        } else {
+          const data = await res.json().catch(() => ({}));
+          if (data.error === "Подписка закончилась") {
+            showAuthScreen("Подписка закончилась", "Введите новый код для продления доступа");
+          } else {
+            showAuthScreen("Необходима активация", "Введите данные и код подписки");
+          }
+        }
+      } catch (e) {
+        // Оффлайн fallback, если токен есть
+        showAppScreen();
+      }
+    }
+
+    async function activateSubscription() {
+      const nickname = document.getElementById("authNickname").value.trim();
+      const phone = document.getElementById("authPhone").value.trim();
+      const code = document.getElementById("authCode").value.trim();
+      const deviceId = getDeviceId();
+      const alertEl = document.getElementById("authAlert");
+      const btn = document.getElementById("activateBtn");
+
+      if (!nickname || !phone || !code) {
+        alertEl.textContent = "Пожалуйста, заполните все поля";
+        alertEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Проверка...";
+      alertEl.classList.add("hidden");
+
+      try {
+        const res = await fetch(`${WORKER_URL}/activate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nickname, phone, code, deviceId })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.success) {
+          localStorage.setItem("mafgpt_sub_token", data.token);
+          localStorage.setItem("mafgpt_nickname", data.nickname);
+          localStorage.setItem("mafgpt_phone", data.phone);
+          localStorage.setItem("mafgpt_sub_expires", data.expiresAt);
+
+          document.getElementById("userBadge").textContent = data.nickname;
+          showAppScreen();
+        } else {
+          alertEl.textContent = data.error || "Код подписки недействителен. Чтобы его получить, свяжитесь с создателем";
+          alertEl.classList.remove("hidden");
+        }
+      } catch (err) {
+        alertEl.textContent = "Ошибка соединения. Проверьте интернет.";
+        alertEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Активировать Maf GPT Pro";
+      }
+    }
+
+    function showAuthScreen(titleText, subtitleText) {
+      document.getElementById("appContainer").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      if (titleText) {
+        const alertEl = document.getElementById("authAlert");
+        alertEl.textContent = titleText + (subtitleText ? `. ${subtitleText}` : "");
+        alertEl.classList.remove("hidden");
+      }
+    }
+
+    function showAppScreen() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("appContainer").classList.remove("hidden");
+      renderMessages();
+    }
+
+    // ВСПОМОГАТЕЛЬНЫЙ АПИ ВЫЗОВ С ТОКЕНОМ
+    async function callAssistantAPI(messagesArray) {
+      const token = localStorage.getItem("mafgpt_sub_token");
+      const deviceId = getDeviceId();
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+
+      try {
+        const res = await fetch(`${WORKER_URL}/chat`, {
+          method: "POST",
+          headers: { 
+            "Content-Type": "application/json",
+            "x-auth-token": token || "",
+            "x-device-id": deviceId
+          },
+          body: JSON.stringify({ mode: "chat", messages: messagesArray }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+
+        if (res.status === 403) {
+          checkSubscription();
+          throw new Error("Срок действия подписки истек");
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data?.reply) {
+          return String(data.reply);
+        }
+        throw new Error(data?.error || `HTTP ${res.status}`);
+      } catch (err) {
+        clearTimeout(timer);
+        if (!navigator.onLine) {
+          throw new Error("Нет интернета. Проверьте подключение.");
+        }
+        throw new Error(err.message || "Ошибка связи с воркером");
+      }
+    }
+
+    async function generateImageViaWorker(promptText) {
+      const token = localStorage.getItem("mafgpt_sub_token");
+      const deviceId = getDeviceId();
+      const cleaned = cleanImagePrompt(promptText);
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 35000);
+
+      try {
+        const res = await fetch(`${WORKER_URL}/generate`, {
+          method: "POST",
+          headers: { 
+            "Content-Type": "application/json",
+            "x-auth-token": token || "",
+            "x-device-id": deviceId
+          },
+          body: JSON.stringify({ mode: "image", prompt: cleaned }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+
+        if (res.status === 403) {
+          checkSubscription();
+          throw new Error("Подписка закончилась");
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data?.image) {
+          return data.image;
+        }
+        throw new Error(data?.error || `HTTP ${res.status}`);
+      } catch (err) {
+        clearTimeout(timer);
+        throw new Error(err.message || "Ошибка генерации фото");
+      }
     }
 
     function isImageGenerationRequest(text) {
@@ -450,36 +680,6 @@
       return promptText
         .replace(/^(нарисуй|сделай\s+фото|сгенерируй\s+(фото|картинку|изображение)|создай\s+(фото|картинку|изображение)|фото|картинка)\s*/i, "")
         .trim() || promptText.trim();
-    }
-
-    async function generateImageViaWorker(promptText) {
-      const endpoint = getWorkerEndpoint();
-      const cleaned = cleanImagePrompt(promptText);
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 35000);
-
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "image", prompt: cleaned }),
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data?.image) {
-          return data.image;
-        }
-        throw new Error(data?.error || `HTTP ${res.status}`);
-      } catch (err) {
-        clearTimeout(timer);
-        if (err.name === "AbortError") {
-          throw new Error("Превышено время ожидания генерации фото");
-        }
-        throw new Error(err.message || "Ошибка запроса к воркеру");
-      }
     }
 
     function saveCodeMemory() {
@@ -588,38 +788,7 @@
         `[${idx + 1}] (${c.lang}):\n\`\`\`${c.lang}\n${c.code.slice(0, 2200)}\n\`\`\``
       ).join("\n\n");
 
-      return `\n\nСохранённый в памяти код пользователя (помни и учитывай его при ответах и правках):\n${recentSnippets}`;
-    }
-
-    async function callAssistantAPI(messagesArray) {
-      const endpoint = getWorkerEndpoint();
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 25000);
-
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "chat", messages: messagesArray }),
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data?.reply) {
-          return String(data.reply);
-        }
-        throw new Error(data?.error || `HTTP ${res.status}`);
-      } catch (err) {
-        clearTimeout(timer);
-        if (!navigator.onLine) {
-          throw new Error("Нет интернета. Проверьте подключение к сети.");
-        }
-        if (err.name === "AbortError") {
-          throw new Error("Превышено время ожидания ответа");
-        }
-        throw new Error(err.message || "Ошибка связи с воркером");
-      }
+      return `\n\nСохранённый в памяти код пользователя:\n${recentSnippets}`;
     }
 
     function saveChats() {
@@ -939,34 +1108,10 @@
         .replace(/"/g, "&quot;");
     }
 
-    function pickEnergeticMaleVoice() {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-
-      const ruVoices = voices.filter(v => /ru/i.test(v.lang));
-      const pool = ruVoices.length ? ruVoices : voices;
-
-      const maleKeywords = /(dmitry|pavel|boris|maxim|ivan|alex|daniel|arthur|george|male|man|guy)/i;
-      const femaleKeywords = /(svetlana|irina|elena|milena|katya|anna|maria|alice|siri|google русский)/i;
-
-      const explicitMale = pool.find(v => maleKeywords.test(v.name) && !femaleKeywords.test(v.name));
-      if (explicitMale) return explicitMale;
-
-      const nonFemale = pool.find(v => !femaleKeywords.test(v.name));
-      return nonFemale || pool[0];
-    }
-
     function startVoiceCall() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        const chat = getCurrentChat();
-        chat.messages.push({
-          role: "assistant",
-          text: "Голосовой ввод в этом браузере телефона не поддерживается — напишите сообщение текстом."
-        });
-        saveChats();
-        renderMessages();
+        alert("Голосовой ввод не поддерживается на этом устройстве");
         return;
       }
 
@@ -983,10 +1128,6 @@
       voiceState.muted = false;
       voiceState.isProcessing = false;
       voiceState.isSpeaking = false;
-
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-      }
 
       const rec = new SpeechRec();
       rec.lang = "ru-RU";
@@ -1023,12 +1164,6 @@
         }
       };
 
-      rec.onerror = (e) => {
-        if (e.error === "not-allowed") {
-          updateVoiceStatus("Нет доступа к микрофону", "Разрешите микрофон в настройках браузера");
-        }
-      };
-
       rec.onend = () => {
         if (voiceState.active && !voiceState.muted) {
           try { rec.start(); } catch (e) {}
@@ -1039,9 +1174,7 @@
       try {
         rec.start();
         updateVoiceStatus("Говорите...", "Я слушаю вас");
-      } catch (e) {
-        updateVoiceStatus("Ошибка запуска", e.message);
-      }
+      } catch (e) {}
     }
 
     async function processVoiceText(question) {
@@ -1050,7 +1183,6 @@
       updateVoiceStatus("Думаю над ответом...", question);
 
       try {
-        extractAndSaveCode(question, "Голос");
         const chat = getCurrentChat();
         if (chat.messages.length === 0) chat.title = question.slice(0, 36);
         chat.messages.push({ role: "user", text: question });
@@ -1060,27 +1192,15 @@
         const apiMessages = [
           {
             role: "system",
-            content: SYSTEM_PROMPT + " Отвечай коротко, бодро и разговорно на русском языке, так как ответ будет озвучен вслух." + buildCodeContextInstruction()
+            content: SYSTEM_PROMPT + " Отвечай коротко, бодро и разговорно." + buildCodeContextInstruction()
           },
-          ...chat.messages
-            .filter(m => !(m.role === "assistant" && /^Ошибка \(/.test(m.text)))
-            .slice(-8)
-            .map(m => ({
-              role: m.role === "model" ? "assistant" : m.role,
-              content: m.text
-            }))
+          ...chat.messages.map(m => ({ role: m.role, content: m.text }))
         ];
 
         const answer = await callAssistantAPI(apiMessages);
-
-        extractAndSaveCode(answer, "Maf GPT");
         chat.messages.push({ role: "assistant", text: answer });
         saveChats();
         renderMessages();
-
-        if (/(код|html|скрипт|сайт)/i.test(question) && !voiceState.docked) {
-          dockVoiceCall();
-        }
 
         speakText(answer);
       } catch (err) {
@@ -1113,17 +1233,8 @@
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(clean);
-          const chosenVoice = pickEnergeticMaleVoice();
-          if (chosenVoice) {
-            utter.voice = chosenVoice;
-            utter.lang = chosenVoice.lang || "ru-RU";
-          } else {
-            utter.lang = "ru-RU";
-          }
-          utter.rate = 1.24;
-          utter.pitch = 0.86;
-          utter.volume = 1.0;
-
+          utter.lang = "ru-RU";
+          utter.rate = 1.25;
           utter.onend = finishSpeaking;
           utter.onerror = finishSpeaking;
           window.speechSynthesis.speak(utter);
@@ -1150,7 +1261,6 @@
       } else if (!voiceState.muted && voiceState.recognition) {
         try { voiceState.recognition.start(); } catch (e) {}
       }
-      updateVoiceStatus(voiceState.muted ? "Микрофон выключен" : "Говорите...", voiceState.muted ? "Включите микрофон" : "Я слушаю вас");
     }
 
     function dockVoiceCall() {
@@ -1223,13 +1333,16 @@
       }, 480);
     }, 3600);
 
+    // Периодическая проверка подписки (каждые 2 минуты)
+    setInterval(checkSubscription, 120000);
+
     document.addEventListener("DOMContentLoaded", () => {
+      checkSubscription();
       if (!state.currentChatId && state.chats.length > 0) {
         state.currentChatId = state.chats[0].id;
       }
       renderCodeMemoryList();
       renderHistoryList();
-      renderMessages();
     });
   </script>
 </body>
